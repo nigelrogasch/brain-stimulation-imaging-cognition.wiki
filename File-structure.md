@@ -8,7 +8,7 @@ The `projects` folder contains ethics and governance files, source data (e.g., d
 
 ```text
 projects/
-├── year-name/
+├── <year>-<name>/
 │   ├── ethics/
 │   ├── governance/
 │   └── source_data/
@@ -24,25 +24,22 @@ The `data-bids` folder contains data formatted using the [Brain Imaging Data Str
 
 ```text
 data-bids/
-├── year-name/
+├── <year>-<name>/
 │   ├── code/
 │   ├── derivatives/
 │   ├── sub-001/
-│   │   └── eeg/
-│   │       ├── sub-001_task-rest_eeg.json
-│   │       └── sub-001_task-rest_eeg.set
 │   ├── sub-002/
-│   │   └── eeg/
-│   │       ├── sub-001_task-rest_eeg.json
-│   │       └── sub-001_task-rest_eeg.set
+│   ├── ...
 │   ├── dataset_description.json
-│   ├── participants.tsv
-│   ├── dataset_description.json
-
+│   └── participants.tsv
 └── 2026-tms-motor-cortex/
-    ├── ethics/
-    ├── governance/
-    └── source_data/
+    ├── code/
+    ├── derivatives/
+    ├── sub-001/
+    ├── sub-002/
+    ├── ...
+    ├── dataset_description.json
+    └── participants.tsv
 ```
 
 
