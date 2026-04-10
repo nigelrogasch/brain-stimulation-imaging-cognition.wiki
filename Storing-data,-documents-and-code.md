@@ -5,7 +5,7 @@ This page describes how and where to store digital data, documents and code in t
 Before diving in, let's look at a few definitions for data. Our group uses the definitions of data used by [BIDS](https://bids-specification.readthedocs.io/en/stable/). These definitions track the evolution of data over the project cycle. Note that not every level of description will be applicable to each data type. For example, some data may go straight from source data to collated data.
 * Source data - unformatted data as it is collected off the machine/questionnaire/interview etc.
 * Raw data - data stored in a standardised format including file/folder structure/type and associated metadata (e.g., following BIDS) with no/minimal changes from source data.
-* Derived data - data that has undergone any form of processing (e.g., cleaning) and measurement extraction. This can be further separated into:
+* Derivatives - data that has undergone any form of processing (e.g., cleaning) and/or measurement extraction. This can be further separated into:
   * Processed data - modified data that is still stored at the individual participant level (e.g., during or after cleaning).
   * Collated data - outcome measurements and other variables stored at the group level (e.g., for input to statistical software).
 
@@ -24,26 +24,48 @@ The `projects` folder contains ethics and governance files, data management plan
    │   ├── miscellaneous/
    │   ├── participant-information/
    │   ├── sops/
-   │   └── source_data/
+   │   ├── source_data/
+   │   └── tasks/
    └── ...
 ```
 
+## Data-source folder ???
+Maybe have a specific folder for source data as opposed to storing in projects folder?
+
 ## Data-BIDS folder
 
-The `data-bids` folder contains data formatted using the [Brain Imaging Data Structure (BIDS)](https://bids-specification.readthedocs.io/en/stable/). BIDS is the standard way in which our lab stores and shares data long term. We also store public data sets formatted using BIDS which we use in our research. Once source data has been collected and stored in the `projects` folder, we highly recommend immediately converting to BIDS format, including adding additional meta-data. 
+The `data-bids` folder contains data formatted using the [Brain Imaging Data Structure (BIDS)](https://bids-specification.readthedocs.io/en/stable/). BIDS is the standard way in which our lab stores and shares data long term. We also store public data sets formatted using BIDS which we use in our research. Once source data has been collected and stored in the `projects` folder, we highly recommend immediately converting to BIDS format, including adding additional meta-data. The `data-bids` folder contains raw data and derivatives including processed and collated data *(note - maybe we don't include collated data here and instead just store in the `manuscripts` folder)* associated with a given data collection.
 
 ```text
-data-bids/
-├── <year>-<name>/
-│   ├── code/
-│   ├── derivatives/
-│   ├── sub-001/
-│   ├── sub-002/
-│   ├── ...
-│   ├── dataset_description.json
-│   └── participants.tsv
-└── ...
+└──data-bids/
+   ├── <year>-<name>/
+   │   ├── code/
+   │   ├── derivatives/
+   │   ├── sub-001/
+   │   ├── sub-002/
+   │   ├── ...
+   │   ├── dataset_description.json
+   │   └── participants.tsv
+   └── ...
 ```
 
+## Manuscripts folder
+The `manuscripts` folder (currently called projects) contains the code required to reproduce statistical outputs and figures associated with a manuscript. Each folder also contains sub-folders including the collated data and other data used in the analysis, statistical output files, figures, and drafts of the manuscript. The intention is that each folder will be shared as a github repository when the manuscript is published, thereby creating a public record enabling transparent reproduction of all the analysis used (ideally from raw data through to statistical output). It is recommended that each folder contains: 
+* a README.md file explaining what is contained within the folders, what data is required and where to obtain it, what code dependencies exist (e.g., toolboxes, analysis platforms etc.),  and how to run the analyses.
+* a main/master script which details all of the analysis steps required to reproduce data processing, outcome measurements, statistical analysis, and figure generation.
+* a .gitignore file which details which files should not be uploaded to github (e.g., large data files etc).
 
-## Manuscript folder
+```text
+└──manuscripts/
+   ├── <year>-<name>/
+   │   ├── code/
+   │   ├── data/
+   │   ├── figures/
+   │   ├── manuscript/
+   │   ├── statistics/
+   │   ├── .git
+   │   ├── .gitignore
+   │   ├── main.m
+   │   └── README.md
+   └── ...
+```
