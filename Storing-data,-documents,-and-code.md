@@ -14,7 +14,8 @@ Before diving in, let's look at a few definitions for data. Our group uses the d
 Source data that is collected in hard copy (e.g., paper-based consent forms, demographic information, questionnaires etc.) should be stored in locked filing cabinets in the Brain Stimulation, Imaging and Cognition team area. Note that identifiable data (e.g., consent forms with names and signatures) should never be stored alognside de-identified data containing the participants unique identification code (e.g., in the same folder). Please make sure to clearly label any physical folders with the project name and any other important information.
 
 ## Digital data
-Where possible, it is recommended to collect data directly in a digital format wherever possible (e.g., use REDCap to collect demographic information, questionnaires etc.). All digital data should be stored in the team directory to ensure access by the required team members and supervisors.
+Where possible, it is recommended to collect data directly in a digital format wherever possible (e.g., use REDCap to collect demographic information, questionnaires etc.). All digital data should be stored in the team directory to ensure access by the required team members and supervisors. The following image provides an overview of data flow within the team directory:
+![Data flow image](https://github.com/nigelrogasch/brain-stimulation-imaging-cognition/blob/main/images/data_flow_v1.png)
 
 ## Projects folder
 
@@ -32,6 +33,9 @@ The `projects` folder contains ethics and governance files, data management plan
    │   ├── participant-information/
    │   ├── sops/
    │   ├── source_data/
+   │   │   ├── experiment1/
+   │   │   ├── experiment2/
+   │   │   └── ...
    │   └── tasks/
    └── ...
 ```
@@ -57,10 +61,16 @@ The `data-bids` folder contains data formatted using the [Brain Imaging Data Str
 ```
 
 ## Manuscripts folder
-The `manuscripts` folder (currently called projects) contains the code required to reproduce statistical outputs and figures associated with a manuscript. Each folder also contains sub-folders including the collated data and other data used in the analysis, statistical output files, figures, and drafts of the manuscript. The intention is that each folder will be shared as a github repository when the manuscript is published, thereby creating a public record enabling transparent reproduction of all the analysis used (ideally from raw data through to statistical output). It is recommended that each folder contains: 
+The `manuscripts` folder (currently called projects) contains the code and data required to reproduce statistical outputs and figures associated with a manuscript. The intention is that each folder will be shared as a github repository when the manuscript is published, thereby creating a public record enabling transparent reproduction of all the analysis used (ideally from raw data through to statistical output). It is recommended that each folder contains: 
 * a README.md file explaining what is contained within the folders, what data is required and where to obtain it, what code dependencies exist (e.g., toolboxes, analysis platforms etc.),  and how to run the analyses.
 * a main/master script which details all of the analysis steps required to reproduce data processing, outcome measurements, statistical analysis, and figure generation.
-* a .gitignore file which details which files should not be uploaded to github (e.g., large data files etc).
+* a .gitignore file which details which files should not be uploaded to github. For example, authors might not want to store collated data in the github repository (especially if it is large) and these files can instead be shared in figshare. Future users can be directed to these files using the README.md.
+* a series of sub-folders including (recommended):
+  * code: includes the code used for the analysis and figure generation.
+  * data: includes the collated data used for the analysis.
+  * figures: includes figures output for the code such as figures for manuscript and other test figures.
+  * manuscript: contains draft versions of the manuscritp.
+  * statistics: includes statistical output files derived from the code and data.
 
 ```text
 └──manuscripts/
@@ -70,7 +80,7 @@ The `manuscripts` folder (currently called projects) contains the code required 
    │   ├── figures/
    │   ├── manuscript/
    │   ├── statistics/
-   │   ├── .git
+   │   ├── .git/
    │   ├── .gitignore
    │   ├── main.m
    │   └── README.md
