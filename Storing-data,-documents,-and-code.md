@@ -4,6 +4,7 @@ This page describes how and where to store digital data, documents and code in t
 
 Hard copy data (e.g., paper-based consent forms, demographic information, questionnaires etc.) should be stored in locked filing cabinets in the Brain Stimulation, Imaging and Cognition team area. Note that identifiable data (e.g., consent forms with names and signatures) should never be stored alognside de-identified data containing the participants unique identification code (e.g., in the same folder). Please make sure to clearly label any physical folders with the project name and any other important information.
 
+## Definitions
 Before diving in, let's look at a few definitions for data. Our group uses the definitions of data used by [BIDS](https://bids-specification.readthedocs.io/en/stable/). These definitions track the evolution of data over the project cycle. Note that not every level of description will be applicable to each data type. For example, some data may go straight from source data to collated data.
 * Source data - unformatted data as it is collected off the machine/questionnaire/interview etc.
 * Raw data - data stored in a standardised format including file/folder structure/type and associated metadata (e.g., following BIDS) with no/minimal changes from source data.
