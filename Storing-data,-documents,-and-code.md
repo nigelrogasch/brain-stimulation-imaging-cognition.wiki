@@ -2,8 +2,6 @@
 
 This page describes how and where to store digital data, documents and code in the group directory (currently called NeuroPad).
 
-Hard copy data (e.g., paper-based consent forms, demographic information, questionnaires etc.) should be stored in locked filing cabinets in the Brain Stimulation, Imaging and Cognition team area. Note that identifiable data (e.g., consent forms with names and signatures) should never be stored alognside de-identified data containing the participants unique identification code (e.g., in the same folder). Please make sure to clearly label any physical folders with the project name and any other important information.
-
 ## Definitions
 Before diving in, let's look at a few definitions for data. Our group uses the definitions of data used by [BIDS](https://bids-specification.readthedocs.io/en/stable/). These definitions track the evolution of data over the project cycle. Note that not every level of description will be applicable to each data type. For example, some data may go straight from source data to collated data.
 * Source data - unformatted data as it is collected off the machine/questionnaire/interview etc.
@@ -11,6 +9,12 @@ Before diving in, let's look at a few definitions for data. Our group uses the d
 * Derivatives - data that has undergone any form of processing (e.g., cleaning) and/or measurement extraction. This can be further separated into:
   * Processed data - modified data that is still stored at the individual participant level (e.g., during or after cleaning).
   * Collated data - outcome measurements and other variables stored at the group level (e.g., for input to statistical software).
+
+## Hard copy data
+Source data that is collected in hard copy (e.g., paper-based consent forms, demographic information, questionnaires etc.) should be stored in locked filing cabinets in the Brain Stimulation, Imaging and Cognition team area. Note that identifiable data (e.g., consent forms with names and signatures) should never be stored alognside de-identified data containing the participants unique identification code (e.g., in the same folder). Please make sure to clearly label any physical folders with the project name and any other important information.
+
+## Digital data
+Where possible, it is recommended to collect data directly in a digital format wherever possible (e.g., use REDCap to collect demographic information, questionnaires etc.). All digital data should be stored in the team directory to ensure access by the required team members and supervisors.
 
 ## Projects folder
 
