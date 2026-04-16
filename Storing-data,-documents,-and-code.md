@@ -86,3 +86,5 @@ The `manuscripts` folder (currently called projects) contains the code and data 
    │   └── README.md
    └── ...
 ```
+
+NOTES: Add `personal` folder and `shared_resources` folder.
